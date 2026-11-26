@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Marking System Automation | David Liu</title>
+<meta name="description" content="David Liu’s UIUC senior capstone for Forster Products: a two-axis handling gantry, PLC sequence and operator interface for a shared laser engraver.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cap-hero { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(24px,5vw,65px) }
+.cap-hero img { width:100%;height:auto;border-radius:14px;display:block }
+.cap-pair {display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cap-pair .result-image img {width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:white}
+.cap-slot {aspect-ratio:16/9;display:grid;place-content:center;text-align:center;background:var(--surface);border:1px dashed var(--text-secondary);border-radius:14px;color:var(--text-secondary)}
+.cap-slot strong {color:var(--text-primary);font-size:1.15rem}
+@media(max-width:800px) { .cap-hero,.cap-pair {grid-template-columns:1fr} }
+</style>
+</head><body>
+<header class="site-header">
+        <nav class="navbar">
+            <a class="logo" href="../index.html">David Liu</a>
+
+            <div class="nav-links">
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+<main>
+<section class="hero project-hero"><div class="hero-content cap-hero">
+<div><p class="eyebrow">UIUC Senior Capstone · Fall 2026</p>
+<h1>Laser Marking System Automation</h1>
+<p class="project-intro">At Forster Products, the laser marks each gauge automatically. An operator still has to load and unload every one. As lead engineer, I designed the gantry, PLC sequence and operator interface to handle a batch from a single setup.</p>
+<div class="technology-list crane-technology-list"><span>Modicon M241</span><span>Two-axis motion</span><span>Pneumatics</span></div></div>
+<figure class="result-image"><img src="../assets/images/capstone/gripper.webp" alt="Mounted three-finger pneumatic gripper with orange custom fingers on the gantry"><figcaption>The prototype gripper mounted on the gantry carriage.</figcaption></figure>
+</div></section>
+<section class="section project-section"><div class="section-heading"><p class="eyebrow">Design brief</p><h2>A shared machine that can run a batch</h2></div>
+<div class="project-text"><p>The engraver also handles other workpieces, so the loading equipment had to move out of the way and return to service without a mechanical rebuild. I chose a mobile gantry with three teachable positions. The measure I cared about was how long an operator could leave the station between interventions.</p><p>I led the mechanical and controls design and guided prototype integration. My teammates contributed the process study and economic analysis used to evaluate off-shift operation.</p></div>
+<figure class="result-image"><img loading="lazy" src="../assets/images/capstone/station-layout.webp" alt="Plan view with the staging tool on the left, engraver in the center and receiver on the right"><figcaption>The X carriage serves three stations. At each one, the perpendicular Y axis reaches into the fixture and withdraws.</figcaption></figure></section>
+<section class="section project-section"><div class="section-heading"><p class="eyebrow">Mechanical design</p><h2>Presenting one gauge at a time</h2><p>The gripper needs to find the next gauge in the same place on every pickup. The feeder establishes that position mechanically, so the gantry can return to a taught point.</p></div>
+<div class="cap-pair"><figure class="result-image"><img loading="lazy" src="../assets/images/capstone/feeder.webp" alt="Cutaway CAD view of the inclined magazine and pickup fixture"><figcaption>The magazine keeps the gauges oriented as they descend. A rotary escapement releases one gauge and a pneumatic pusher seats it for pickup.</figcaption></figure><figure class="result-image"><img loading="lazy" src="../assets/images/capstone/gantry.webp" alt="Annotated top view showing the belt, crossed linear guides and gripper"><figcaption>The belt spans the long X axis. The shorter rack-driven Y carriage carries the gripper into the enclosure.</figcaption></figure></div></section>
+<section class="section project-section"><div class="section-heading"><p class="eyebrow">PLC &amp; operator interface</p><h2>Teaching the gantry where to work</h2><p>I separated setup motion from the automatic cycle in the M241 program. The touchscreen gives the operator a way to re-establish the three station positions whenever the cart moves.</p></div>
+<div class="project-feature-grid">
+<article class="project-feature"><h3>Home and teach</h3><p>The sequence retracts Y before homing X. The operator can then jog to the feeder, chuck and receiver, save each point, and accept the set before starting a batch.</p></article>
+<article class="project-feature"><h3>Transfer and mark</h3><p>At the chuck, the sequence hands off the gauge, withdraws the gripper and requests engraving. The proposed controller handshake lets the gantry wait for cycle completion before unloading.</p></article>
+<article class="project-feature"><h3>Count and recover</h3><p>The PLC counts a part after release at the receiver and stops at the requested quantity. After an interrupted transfer, the operator returns to setup to establish where the part and axes are.</p></article>
+</div></section>
+<section class="section project-section"><div class="section-heading"><p class="eyebrow">Prototype status · November 2026</p><h2>From bench tests to a complete cycle</h2></div>
+<div class="project-text"><p>I verified sensor-triggered stepper motion on the bench and loaded the operator interface onto the physical HMI. The team’s ten-cycle study measured an average of 27.9 seconds per manually handled gauge, including 10.3 seconds of engraving. A comparable measurement for the automated station still requires repeated full-cycle trials.</p></div>
+<div class="cap-pair">
+<!-- Replace the following placeholder with a controls-enabled video when footage is available. -->
+<div class="cap-slot"><strong>Full handling cycle</strong><span>Video placeholder</span></div>
+<!-- Replace with a figure showing the integrated prototype. -->
+<div class="cap-slot"><strong>Assembled workstation</strong><span>Photo placeholder</span></div>
+</div><div class="hero-buttons"><a class="button secondary-button" href="../index.html#projects">Back to projects</a></div></section>
+</main><footer><p>© 2026 David Liu</p></footer></body></html>
