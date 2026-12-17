@@ -1,67 +1,36 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laser Marking System Automation | David Liu</title>
-<meta name="description" content="David Liu’s UIUC senior capstone for Forster Products: a two-axis handling gantry, PLC sequence and operator interface for a shared laser engraver.">
-<link rel="stylesheet" href="../style.css">
-<style>
-.cap-hero { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(24px,5vw,65px) }
-.cap-hero img { width:100%;height:auto;border-radius:14px;display:block }
-.cap-pair {display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.cap-pair .result-image img {width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:white}
-.cap-slot {aspect-ratio:16/9;display:grid;place-content:center;text-align:center;background:var(--surface);border:1px dashed var(--text-secondary);border-radius:14px;color:var(--text-secondary)}
-.cap-slot strong {color:var(--text-primary);font-size:1.15rem}
-@media(max-width:800px) { .cap-hero,.cap-pair {grid-template-columns:1fr} }
-.cap-flow {margin:2.5rem 0}
-.cap-flow h3 {font-size:1.4rem}
-.cap-flow p {max-width:780px;margin:.65rem 0 1.2rem;color:var(--text-secondary)}
-.cap-flow figure {background:white;border:1px solid var(--border);border-radius:14px;padding:clamp(10px,2vw,24px);overflow-x:auto}
-.cap-flow img {display:block;width:auto;max-width:none;margin:auto}
-</style>
-</head><body>
-<header class="site-header">
-        <nav class="navbar">
-            <a class="logo" href="../index.html">David Liu</a>
-
-            <div class="nav-links">
-                <a href="../index.html#projects">Projects</a>
-                <a href="../index.html#about">About</a>
-                <a href="../index.html#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laser Marking System Automation | David Liu</title><link rel="stylesheet" href="../assets/case.css"></head>
+<body><header><nav><a href="../index.html">David Liu</a><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></header>
 <main>
-<section class="hero project-hero"><div class="hero-content cap-hero">
-<div><p class="eyebrow">UIUC Senior Capstone · Fall 2026</p>
+<section class="split"><div><small>UIUC senior capstone · Forster Products</small>
 <h1>Laser Marking System Automation</h1>
-<p class="project-intro">At Forster Products, the laser marks each gauge automatically. An operator still has to load and unload every one. As lead engineer, I designed the gantry, PLC sequence and operator interface to handle a batch from a single setup.</p>
-<div class="technology-list crane-technology-list"><span>Modicon M241</span><span>Two-axis motion</span><span>Pneumatics</span></div></div>
-<figure class="result-image"><img src="../assets/capstone/images/gantry-overview.webp" alt="Two-axis gantry on the assembly bench, with the cross carriage spanning the long rails"><figcaption>Two-axis gantry during assembly. The long X axis carries the gripper between stations, and the shorter Y axis extends it for pickup and placement.</figcaption></figure>
-</div></section>
-<section class="section project-section"><div class="section-heading"><p class="eyebrow">Design brief</p><h2>A shared machine that can run a batch</h2></div>
-<div class="project-text"><p>The engraver also handles other workpieces, so the loading equipment had to move out of the way and return to service without a mechanical rebuild. I chose a mobile gantry with three teachable positions. The measure I cared about was how long an operator could leave the station between interventions.</p><p>I led the mechanical and controls design and guided prototype integration. My teammates contributed the process study and economic analysis used to evaluate off-shift operation.</p></div>
-<figure class="result-image"><img loading="lazy" src="../assets/capstone/images/station-layout.webp" alt="Plan view with the staging tool on the left, engraver in the center and receiver on the right"><figcaption>Concept layout showing the three station positions. The feeder detail predates the magazine redesign. At each one, the perpendicular Y axis reaches into the fixture and withdraws.</figcaption></figure></section>
-<section class="section project-section"><div class="section-heading"><p class="eyebrow">Mechanical design</p><h2>Presenting one gauge at a time</h2><p>I redesigned the staging tool around a universal seat and interchangeable gravity magazines. Each magazine fits a specific gauge size. A single pneumatic cylinder pushes the bottom gauge out to the gripper’s pickup position. When the piston retracts, the next gauge drops into place.</p></div>
-<div class="cap-pair"><figure class="result-image"><img loading="lazy" src="../assets/capstone/images/feeder.webp" alt="Two size-specific magazines holding gauges beside the universal seat and pneumatic pusher"><figcaption>The two magazines on the left fit the same seat on the right. Changing gauge sizes means swapping the magazine while keeping the seat and pusher in place.</figcaption></figure><figure class="result-image"><img loading="lazy" src="../assets/capstone/images/gantry.webp" alt="Annotated top view showing the belt, crossed linear guides and gripper"><figcaption>The belt spans the long X axis. The shorter rack-driven Y carriage carries the gripper into the enclosure.</figcaption></figure></div></section>
-<section class="section project-section"><div class="section-heading"><p class="eyebrow">PLC &amp; operator interface</p><h2>From teaching station positions to running a batch</h2><p>I separated setup motion from the automatic cycle in the M241 program. The touchscreen gives the operator a way to re-establish the three station positions whenever the cart moves.</p></div>
-<article class="cap-flow">
-<h3>Homing and station teaching</h3>
-<p>The operator homes Y and then X. If the cart moved, the operator jogs to the feeder, chuck and receiver and saves each position. If the cart stayed in place, the operator can accept a saved set.</p>
-<figure tabindex="0" aria-label="Teaching flowchart, scroll horizontally on small screens"><img loading="lazy" src="../assets/capstone/images/teaching-flow.png" alt="Startup flowchart showing the choice between teaching three station positions and accepting saved coordinates."></figure>
-</article>
-<article class="cap-flow">
-<h3>Automatic batch cycle</h3>
-<p>Start at the lower left. The PLC checks for a gauge before extending the pusher. After engraving, it counts the gauge when the gripper releases it at the receiver. The cycle repeats until the batch reaches the requested quantity.</p>
-<figure tabindex="0" aria-label="Automatic flowchart, scroll horizontally on small screens"><img loading="lazy" src="../assets/capstone/images/automatic-flow.png" alt="Automatic sequence showing gauge detection, the missing-part pause, chuck loading, engraving, unloading and the batch-count decision."></figure>
-</article></section>
-<section class="section project-section"><div class="section-heading"><p class="eyebrow">Prototype status · November 2026</p><h2>From bench tests to a complete cycle</h2></div>
-<div class="project-text"><p>I verified sensor-triggered stepper motion on the bench and loaded the operator interface onto the physical HMI. The team’s ten-cycle study measured an average of 27.9 seconds per manually handled gauge, including 10.3 seconds of engraving. A comparable measurement for the automated station still requires repeated full-cycle trials.</p></div>
-<div class="cap-pair">
-<!-- Replace the following placeholder with a controls-enabled video when footage is available. -->
-<div class="cap-slot"><strong>Full handling cycle</strong><span>Video placeholder</span></div>
-<!-- Replace with a figure showing the integrated prototype. -->
-<div class="cap-slot"><strong>Assembled workstation</strong><span>Photo placeholder</span></div>
-</div><div class="hero-buttons"><a class="button secondary-button" href="../index.html#projects">Back to projects</a></div></section>
-</main><footer><p>© 2026 David Liu</p></footer></body></html>
+<p class="lead">The engraver could mark a gauge on its own. An operator still had to handle every part. I wrote the control sequence that moves a two-axis gantry through pickup, loading and drop-off.</p>
+<div class="jump"><a href="#controls">Control sequence ↓</a><a href="#testing">Test results ↓</a></div></div>
+<figure><video controls playsinline preload="none" poster="../assets/handling-cycle.jpg" src="../assets/handling-cycle.mp4" aria-label="Full handling demonstration · 0:40 · Laser interface bypassed"></video><figcaption>Full handling demonstration · 0:40 · Laser interface bypassed · <a href="../assets/handling-cycle.mp4">Open video</a></figcaption></figure></section>
+<div class="stats"><div><b>36.8</b><span>gauges per hour in handling tests</span></div><div><b>34</b><span>gauges per hour required</span></div><div><b>8.2%</b><span>above the handling target</span></div></div>
+<section class="split"><div><small>01 / Design brief</small><h2>A shared machine with three teachable stations</h2>
+<p>Our ten-cycle study averaged 27.9 seconds per gauge, including 10.3 seconds of marking. The operator had little time to step away. Our goal was to let one person start a batch and work elsewhere.</p>
+<p>Forster also uses the engraver for other jobs. We designed the handling system around a movable platform. After repositioning it, an operator could teach the three locations from the touchscreen without editing the PLC program.</p>
+<p><strong>My role</strong> · I led gantry design and controls integration, wrote the PLC sequence in Structured Text and built the C-more interface. The mechanical drawings, assembly and testing reflect the work of our four-person team.</p></div>
+<figure><a href="../assets/gantry-build.jpg"><img loading="lazy" src="../assets/gantry-build.jpg" alt="Assembled gantry rails, carriage and control enclosure"></a><figcaption>Our powered prototype. X travels between stations and Y moves the gripper into and out of each station.</figcaption></figure></section>
+<section><small>02 / Mechanical design</small><h2>One pickup height, two axes</h2>
+<p>We aligned the feeder, gripper and collet centerlines so the gantry could handle each gauge without a vertical axis. A timing belt drives the long X traverse. A rack and pinion drives the shorter Y stroke for insertion and withdrawal.</p>
+<div class="pair"><figure><a href="../assets/capstone/images/feeder.webp"><img loading="lazy" src="../assets/capstone/images/feeder.webp" alt="Interchangeable gravity magazines and common seat"></a><figcaption>A common seat accepts different magazines. A pneumatic pusher presents the bottom gauge while the remaining stack stays in the magazine.</figcaption></figure><figure><a href="../assets/fingers.jpg"><img loading="lazy" src="../assets/fingers.jpg" alt="Orange prototype fingers and mounting interface on the gripper"></a><figcaption>Printed fingers and a custom mounting interface let us check the fit on the carriage before committing to machined parts.</figcaption></figure></div>
+<details><summary>Station layout and gantry geometry</summary><figure><a href="../assets/capstone/images/station-layout.webp"><img loading="lazy" src="../assets/capstone/images/station-layout.webp" alt="Feeder, engraver and receiver layout"></a><figcaption>The layout separates travel between stations from the approach at each station.</figcaption></figure><figure><a href="../assets/capstone/images/gantry.webp"><img loading="lazy" src="../assets/capstone/images/gantry.webp" alt="Belt and rack drives on the gantry"></a><figcaption>The X carriage carries the complete Y assembly.</figcaption></figure></details>
+<details><summary>Pneumatic circuits and manual operation</summary><figure><a href="../assets/pneumatics.jpg"><img loading="lazy" src="../assets/pneumatics.jpg" alt="Team pneumatic layout for the chuck, gripper and staging piston"></a><figcaption>The proposed selector preserves manual chuck operation. Separate 5/2 valves control the gripper and staging piston. Final chuck integration remained with the sponsor.</figcaption></figure></details></section>
+<section id="controls"><small>03 / Controls · Modicon M241 + C-more</small><h2>How the PLC decides what moves next</h2>
+<p>I separated setup from automatic motion. The touchscreen exchanges requests and status with the M241 over Modbus TCP. The PLC checks each request against the current machine state, commands the stepper drives and switches the pneumatic valves.</p>
+<div class="pair"><figure><a href="../assets/operator.jpg"><img loading="lazy" src="../assets/operator.jpg" alt="C-more operator touchscreen during bench testing"></a><figcaption>Setup screen. The operator can home the axes, jog to a station and store its coordinates.</figcaption></figure><figure><a href="../assets/cabinet.jpg"><img loading="lazy" src="../assets/cabinet.jpg" alt="Labeled PLC, stepper drives and power supplies"></a><figcaption>Prototype enclosure during integration. The PLC sends pulse and direction commands to separate X and Y drives.</figcaption></figure></div>
+<div class="feature"><small>One critical transition</small><h3>Why finishing setup requires Y to be parked</h3><p>Saving the third position can leave the gripper extended. I kept the transition to automatic mode locked until the operator retracted Y to its home position. In the automatic sequence, X can traverse only with Y parked, and Y can extend only once X has stopped.</p></div>
+<ol class="seq"><li><h3>Establish a reference</h3><p>Home Y, then X. If the setup has moved, jog to the feeder, collet and receiver and save each coordinate pair. Otherwise reuse the saved positions. Park Y before finishing setup.</p></li>
+<li><h3>Pick up a gauge</h3><p>After the operator confirms the area is clear and starts a batch, X moves to the feeder. The sequence coordinates the pusher, Y approach, gripper closure and retraction before the next traverse.</p></li>
+<li><h3>Transfer at the collet</h3><p>The intended production sequence inserts the gauge, waits for clamping, releases the gripper and withdraws. Our dry run exercised the motion sequence independently of the engraver.</p></li>
+<li><h3>Release and count</h3><p>The PLC increments the batch count after the receiver release delay. It retracts Y and checks the requested quantity before repeating. The count records commanded cycles, so it cannot independently verify a successful drop.</p></li></ol>
+<details><summary>Homing and teaching flowchart</summary><figure><a href="../assets/capstone/images/teaching-flow.png"><img loading="lazy" src="../assets/capstone/images/teaching-flow.png" alt="Homing and teaching decision flow"></a><figcaption>Setup paths for saved and newly taught positions. Open the image to inspect the branches.</figcaption></figure></details>
+<details><summary>Automatic sequence and planned laser signals</summary><figure><a href="../assets/capstone/images/automatic-flow.png"><img loading="lazy" src="../assets/capstone/images/automatic-flow.png" alt="Automatic handling sequence with proposed laser coordination"></a><figcaption>The complete design includes part detection and laser coordination. The prototype demonstration bypassed the engraver handshake.</figcaption></figure></details>
+</section>
+<section id="testing"><small>04 / Commissioning · December 2026</small><h2>What we verified on the prototype</h2>
+<p>We powered both axes, tested homing and jogging with the roller switches, taught all three stations and ran the automatic sequence. We recorded a <strong>96-second baseline cycle</strong> and measured <strong>36.8 gauges per hour</strong> in handling tests. These are separate observations. The 40-second video illustrates the motion sequence and is not a timing reference.</p>
+<p>During testing, a fast Y return could carry the carriage past the home switch. I slowed the final approach to make parking more reliable. That distinction matters because the PLC stores commanded pulse positions. The Y encoder feeds its drive directly, so the PLC cannot use those coordinates alone to verify physical alignment.</p>
+<h3>Where the handoff to Forster begins</h3>
+<p>The planned interface holds the start request until the engraver reports busy. Before retrieval, the PLC must receive both cycle completion and permission to load or unload. A falling busy signal alone is insufficient. Live signal exchange, final installation and repeated trials with actual marking remained commissioning work.</p>
+<p class="note">Project team · Denny G. Chen, David Liu, Zaira M. Trujano Parra and Natalie Yu. Photos, diagrams and video come from our team’s project materials. The timing and throughput observations supplement the final report.</p></section></main><footer><a href="../index.html#projects">← All projects</a><a href="ur3e.html">UR3e block sorting →</a></footer></body></html>
